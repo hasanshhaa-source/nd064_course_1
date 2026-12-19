@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: techtrends
+  namespace: sandbox
+  labels:
+    app: techtrends
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: techtrends
+  template:
+    metadata:
+      labels:
+        app: techtrends
+    spec:
+      containers:
+        - name: techtrends
+          # The image built by GitHub Actions and stored on DockerHub
+          image: hasanqaz/techtrends:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3111
+          resources:
+            requests:
+              cpu: 250m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          # Kubernetes restarts the container if this check fails
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3111
+          # Kubernetes only sends visitors once this check passes
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3111
