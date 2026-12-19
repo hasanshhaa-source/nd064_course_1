@@ -1,0 +1,39 @@
+name: TechTrends - Package with Docker
+
+# Run this workflow every time something is pushed to the main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Download the repository code onto the GitHub machine
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Prepare the tools Docker needs to build images
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 3. Log in to DockerHub using the secrets saved in GitHub
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # 4. Build the image from the TechTrends Dockerfile and push it to DockerHub
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./project/techtrends
+          file: ./project/techtrends/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/techtrends:latest
