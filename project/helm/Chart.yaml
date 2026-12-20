@@ -1,0 +1,8 @@
+apiVersion: v1
+name: techtrends
+version: 1.0.0
+description: A Helm chart for the TechTrends news sharing application
+keywords:
+  - techtrends
+maintainers:
+  - name: Hasan
