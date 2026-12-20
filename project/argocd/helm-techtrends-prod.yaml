@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: techtrends-prod
+  namespace: argocd
+spec:
+  project: default
+  # Where ArgoCD reads the Helm chart from
+  source:
+    repoURL: https://github.com/hasanshhaa-source/nd064_course_1
+    targetRevision: HEAD
+    path: project/helm
+    helm:
+      valueFiles:
+        - values-prod.yaml
+  # Where ArgoCD deploys it (this same k3s cluster)
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
