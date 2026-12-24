@@ -8,4 +8,33 @@ docker run -d -p 7111:3111 --name techtrends techtrends
 docker logs techtrends
 
 ## Logs from the container running the TechTrends application
-PASTE THE OUTPUT OF "docker logs techtrends" HERE
+ * Serving Flask app 'app'
+ * Debug mode: off
+INFO:werkzeug:12/18/2026, 14:29:17, [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3111
+ * Running on http://172.17.0.2:3111
+INFO:werkzeug:12/18/2026, 14:29:17, [33mPress CTRL+C to quit[0m
+INFO:werkzeug:12/18/2026, 14:29:28, 172.17.0.1 - - [18/Dec/2026 14:29:28] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:12/18/2026, 14:29:28, 172.17.0.1 - - [18/Dec/2026 14:29:28] "GET /static/css/main.css HTTP/1.1" 200 -
+INFO:werkzeug:12/18/2026, 14:29:28, 172.17.0.1 - - [18/Dec/2026 14:29:28] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+INFO:werkzeug:12/18/2026, 14:29:33, 172.17.0.1 - - [18/Dec/2026 14:29:33] "GET /metrics HTTP/1.1" 200 -
+INFO:werkzeug:12/24/2026, 07:03:09, 172.17.0.1 - - [24/Dec/2026 07:03:09] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:12/24/2026, 07:03:09, 172.17.0.1 - - [24/Dec/2026 07:03:09] "GET /static/css/main.css HTTP/1.1" 200 -
+INFO:app:12/24/2026, 07:03:17, Article "2020 CNCF Annual Report" retrieved
+INFO:werkzeug:12/24/2026, 07:03:17, 172.17.0.1 - - [24/Dec/2026 07:03:17] "GET /1 HTTP/1.1" 200 -
+INFO:werkzeug:12/24/2026, 07:03:17, 172.17.0.1 - - [24/Dec/2026 07:03:17] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+INFO:app:12/24/2026, 07:03:20, Article with id 999 does not exist, 404 page returned
+INFO:werkzeug:12/24/2026, 07:03:20, 172.17.0.1 - - [24/Dec/2026 07:03:20] "[33mGET /999 HTTP/1.1[0m" 404 -
+INFO:werkzeug:12/24/2026, 07:03:20, 172.17.0.1 - - [24/Dec/2026 07:03:20] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+INFO:app:12/24/2026, 07:03:30, "About Us" page retrieved
+INFO:werkzeug:12/24/2026, 07:03:30, 172.17.0.1 - - [24/Dec/2026 07:03:30] "GET /about HTTP/1.1" 200 -
+INFO:werkzeug:12/24/2026, 07:03:30, 172.17.0.1 - - [24/Dec/2026 07:03:30] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+INFO:werkzeug:12/24/2026, 07:03:39, 172.17.0.1 - - [24/Dec/2026 07:03:39] "GET /create HTTP/1.1" 200 -
+INFO:werkzeug:12/24/2026, 07:03:39, 172.17.0.1 - - [24/Dec/2026 07:03:39] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+INFO:app:12/24/2026, 07:03:48, New article "Test 2" created
+INFO:werkzeug:12/24/2026, 07:03:48, 172.17.0.1 - - [24/Dec/2026 07:03:48] "[32mPOST /create HTTP/1.1[0m" 302 -
+INFO:werkzeug:12/24/2026, 07:03:48, 172.17.0.1 - - [24/Dec/2026 07:03:48] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:12/24/2026, 07:03:48, 172.17.0.1 - - [24/Dec/2026 07:03:48] "[36mGET /static/css/main.css HTTP/1.1[0m" 304 -
+INFO:werkzeug:12/24/2026, 07:03:51, 172.17.0.1 - - [24/Dec/2026 07:03:51] "GET /metrics HTTP/1.1" 200 -
+
